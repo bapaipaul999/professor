@@ -1,43 +1,57 @@
 class Solution {
 public:
-
-    int pivotindex(vector<int>& nums) {
-        int start = 0;
-        int end = nums.size() - 1;
-
-        while(start < end) {
-            int mid = start + (end - start)/2;
-
-            if(nums[mid] >= nums[0])
-                start = mid + 1;
-            else
-                end = mid;
-        }
-        return start;
-    }
-
-    int binarysearch(vector<int>& nums, int start , int end , int target) {
-        while(start <= end) {
-            int mid = start + (end - start)/2;
-
-            if(nums[mid] == target)
-                return mid;
-            else if(nums[mid] > target)
-                end = mid - 1;
-            else
-                start = mid + 1;
-        }
-        return -1;
-    }
-
     int search(vector<int>& nums, int target) {
-
-        int pivot = pivotindex(nums);
         int n = nums.size();
+        int start = 0;
+        int end = n - 1;
+        int mid = start + (end - start) / 2;
 
-        if(target >= nums[pivot] && target <= nums[n-1])
-            return binarysearch(nums, pivot, n-1, target);
-        else
-            return binarysearch(nums, 0, pivot-1, target);
+        // Find pivot (minimum element)
+        while (start < end) {
+            if (nums[mid] <= nums[n - 1]) {
+                end = mid;
+            }
+            else {
+                start = mid + 1;
+            }
+            mid = start + (end - start) / 2;
+        }
+
+        int x = start;
+
+        if (nums[x] == target) {
+            return x;
+        }
+
+        // Select the correct sorted half
+        if (x == 0) {
+            start = 0;
+            end = n - 1;
+        }
+        else if (target >= nums[0]) {
+            start = 0;
+            end = x - 1;
+        }
+        else {
+            start = x + 1;
+            end = n - 1;
+        }
+
+        // Normal binary search
+        while (start <= end) {
+            mid = start + (end - start) / 2;
+
+            if (nums[mid] == target) {
+                return mid;
+            }
+            else if (nums[mid] < target) {
+                start = mid + 1;
+            }
+            else {
+                end = mid - 1;
+            }
+        }
+
+        return -1;
     }
 };
