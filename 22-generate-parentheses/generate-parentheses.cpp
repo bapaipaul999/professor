@@ -1,27 +1,27 @@
 class Solution {
 public:
-    void f(int n, int k, string s, vector<string>& ans) {
-
-        if(n == 0) {
-            if(k == 0)
+    int m ;
+    void f(int n , int l , string s , vector<string>&ans){
+        if(n==0){
+            if(l == 0){
                 ans.push_back(s);
+            }
+           
             return;
         }
-
-        // add '('
-        if(k < n) {
-            f(n, k + 1, s + '(', ans);
+        if(l<n){
+            string h = s + '(';
+            f(n , l+1 , h , ans);
         }
-
-        // add ')'
-        if(k > 0) {
-            f(n - 1, k - 1, s + ')', ans);
+        if(l>0 && n>0){
+            string h = s + ')';
+            f(n-1 , l-1 , h , ans);
         }
     }
-
     vector<string> generateParenthesis(int n) {
-        vector<string> ans;
-        f(n, 0, "", ans);
+        this->m = n;
+        vector<string>ans;
+        f(n , 0 , "" , ans);
         return ans;
     }
 };
