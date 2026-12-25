@@ -1,27 +1,22 @@
 class Solution {
 public:
-    vector<vector<int>> subsets(vector<int>& nums) {
-         int n = nums.size();
-
-        int subsets = 1 << n;
-        vector<vector<int>> ans;       
-        for (int num = 0; num < subsets; num++) {
-            
-            vector<int> subset;
-
-            
-            for (int i = 0; i < n; i++) {
-               
-                if (num & (1 << i)) {
-                    subset.push_back(nums[i]);
-                }
-            }
-
-           
-            ans.push_back(subset);
+    set<vector<int>>s1;
+    void f(int idx , vector<int>temp , vector<int>& nums){
+        if(idx == nums.size()){
+            s1.insert(temp);
+            return;
         }
-
-
+        f(idx+1 , temp , nums);
+        temp.push_back(nums[idx]);
+        f(idx+1 , temp , nums);
+    }
+    vector<vector<int>> subsets(vector<int>& nums) {
+        vector<vector<int>>ans;
+        vector<int>temp;
+        f(0 ,temp , nums );
+        for(auto it : s1){
+            ans.push_back(it);
+        }
         return ans;
     }
 };
